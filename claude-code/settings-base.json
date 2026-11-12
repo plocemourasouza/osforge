@@ -2,8 +2,10 @@
   "_comment": "OSForge-managed base settings, merged non-destructively into ~/.claude/settings.json by deploy.sh. Top-level keys are authoritative; env is merged key-by-key preserving the user's own env. Keys listed in _unset are REMOVED from the live settings. Goal: cut MCP context bloat.",
   "disableClaudeAiConnectors": true,
   "env": {
-    "ENABLE_TOOL_SEARCH": "true"
+    "ENABLE_TOOL_SEARCH": "true",
+    "_CLAUDE_CODE_ASSUME_FIRST_PARTY_BASE_URL": "1"
   },
+  "_why_assume_first_party": "The headroom proxy (127.0.0.1:8787) forwards to api.anthropic.com, but a non-first-party ANTHROPIC_BASE_URL makes Claude Code build the /model picker from a stale built-in catalog (verified 2026-11-12, v2.1.322: picker showed 'Fable 5.1' while the account serves claude-fable-5-2). This flag tells Claude Code the base URL is a transparent first-party proxy: picker then shows the account's real catalog ('Fable 5.2'), traffic still goes through the proxy. Undocumented (leading underscore) — re-verify after Claude Code upgrades; remove together with ANTHROPIC_BASE_URL.",
   "_measured": "Same machine, same prompt, one variable (2026-07-30, 11 MCP servers): key absent -> 68 MCP tools upfront, 96,834 token baseline. 'auto' -> 32 upfront, overflow deferred, 82,914. 'true' -> 0 upfront, 61,324 after deploy. ~35k tokens per session, every MCP server still connected.",
   "_why_true_and_not_unset": "This machine sets ANTHROPIC_BASE_URL to a local proxy (127.0.0.1:8787) in ~/.claude/settings.json. Per docs.claude.com/en/docs/claude-code/mcp#configure-tool-search, an UNSET key falls back to loading every MCP tool upfront whenever the base URL is not a first-party host — so the documented 'deferring default' does the opposite here. 'true' forces deferral through the proxy, which this proxy supports (verified: 0 MCP tools in init, requests succeed). If ANTHROPIC_BASE_URL is ever removed, unset becomes correct again. Re-measure with scripts/measure-context.py before touching this."
 }
