@@ -18,6 +18,16 @@ allowed-tools: Read, Write, Edit, Glob, Grep
 
 # Taste Design Dials — OSForge Enhancement Layer
 
+> **Project identity wins.** Before any visual decision, look for the project's identity, in this order:
+> `DESIGN.md` (root, `docs/`, `design-system/`), a brand guide, an identity plan under `.specs/`, then the
+> tokens, fonts and logo already in the code. What you find overrides every default, ban, list and random
+> pick in this skill: fonts, colours, radii, icons, motion level, tone. A brand font on a banned list, or a
+> purple brand colour, is still the brand: use it. Its palette is closed: hover, muted text
+> and borders reuse its own colours at lower opacity, never new shades. This skill fills only what is left open.
+> No identity at all: for a product or client, create one first with `design-md`; for a throwaway, state
+> the assumption and go on. Contrast, focus and reduced motion are never traded away, not even for the brand.
+
+
 > **Compose stack (mandatory in OSForge projects):**
 > 1. Read `~/.claude/skills/design-taste-frontend/SKILL.md` — upstream visual quality + pre-flight
 > 2. If `MOTION_INTENSITY >= 8`: also read `~/.claude/skills/gpt-taste/SKILL.md`

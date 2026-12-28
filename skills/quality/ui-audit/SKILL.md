@@ -4,14 +4,15 @@ description: "Retroactive visual quality audit of already-implemented frontend c
 model: sonnet
 context: fork
 agent: general-purpose
-allowed-tools: Read, Glob, Grep
+allowed-tools: Read, Glob, Grep, Bash
 metadata:
-  version: '1.1'
+  version: '2.0'
 ---
 
 ## Phase context
 !`ls .osforge/phases/ 2>/dev/null | grep CONTEXT | head -5 || echo "No phase CONTEXT.md found — audit without reference to user decisions"`
-!`find src app -name "*.tsx" -newer package.json 2>/dev/null | head -10 || echo "Recent components not auto-detected"`
+!`git ls-files -m -o --exclude-standard 2>/dev/null | grep -E "\.(tsx|jsx|astro|vue|svelte|html|css|scss)$" | head -20 || true`
+!`find . -maxdepth 4 -iname "DESIGN.md" -not -path "*/node_modules/*" 2>/dev/null | head -5 || true`
 
 # UI Audit
 
@@ -27,7 +28,9 @@ Inspired by the `ui-review` pattern from GSD (get-shit-done).
 
 ## Inputs
 
-- **Component files** — relevant `.tsx` files from the audited phase
+- **Interface files** — whatever renders the screen: `.tsx`, `.jsx`, `.astro`, `.vue`, `.svelte`, `.html`, styles and theme config
+- **Identity contract** — `DESIGN.md` (root, `docs/`, `design-system/`), brand guide or identity plan in `.specs/`; without one, the tokens in the code
+- **Base** — the branch or commit to compare with, when the audit is about a change
 - **Phase `CONTEXT.md`** (`.osforge/phases/{N}-CONTEXT.md`) — agreed decisions
 - **Screenshot or description** — how the user imagined it vs. how it turned out (optional but valuable)
 
@@ -47,10 +50,18 @@ Check:
 - Are secondary elements visually subordinate?
 - Is there no competition among multiple elements of equal prominence?
 
-### Pillar 2 — Consistency
-Does the system look like it was made by a single mind?
+### Pillar 2 — Identity and consistency
+Is this recognisably THIS project, and made by a single mind?
 
-Check:
+Check, with an identity contract:
+- Is every font, colour, radius, icon set and motion level from the contract? Outside it is an issue even when it looks good
+- Are the contract's own prohibitions respected?
+- Are the logo and the tone of voice used as the contract says?
+
+Without a contract, say so in the summary, judge only internal consistency, and never report your own taste
+(a font or colour you would not have picked is not an issue).
+
+Check always:
 - Does spacing follow a consistent scale (not arbitrary values)?
 - Are shadcn/ui component variants used correctly (not mixing `outline` and `ghost` without reason)?
 - Does typography use design system tokens, not hard-coded values?
@@ -78,6 +89,17 @@ Check:
 - Do touch targets have a minimum of 44px on mobile?
 - Do images and grids have correct responsive behavior?
 
+**Measure when the page can be opened** (dev server or static file; never start one against production data):
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/sweep.mjs" http://localhost:3000 / /pricing [--contract DESIGN.md]
+```
+
+It opens each route from 320 to 1920 px and names the widths that overflow and the element at fault; with
+`--contract` it also lists rendered fonts and colours missing from the contract. Its colour and font lines
+are leads: confirm in the code. Exit 3 means nothing was measured (no Playwright): say "read from code, not
+measured" and go on. A pass covers overflow only, not awkward wrapping or crowding.
+
 ### Pillar 5 — Visual Accessibility
 Can low-vision users use it?
 
@@ -87,6 +109,7 @@ Check:
 - Do icons without a label have an `aria-label` or tooltip?
 - Do forms have a `<label>` associated with each input?
 - Are colors not the only state indicator (e.g., red error WITHOUT icon)?
+- With a base: read the REMOVED lines too. A deleted `aria-label`, `<label>`, `alt`, focus style, `<button>` or `prefers-reduced-motion` with nothing replacing it is a regression
 
 ### Pillar 6 — Alignment with User Decisions
 Does what was built reflect what was agreed in `phase-discussion`?
@@ -103,7 +126,8 @@ Check each decision recorded in `CONTEXT.md`:
 
 ### 1. Load context
 - Read the phase CONTEXT.md if it exists
-- Identify the `.tsx` files to audit
+- Load the identity contract, or record that there is none
+- Identify the interface files to audit, in every format the project uses
 - If a screenshot is available: compare visually
 
 **Done when:** the file list is closed and every file on it was opened. An audit of the files that
@@ -116,7 +140,9 @@ Record issues with:
 - **Location:** file + approximate line
 - **Description:** what's wrong and why
 - **Impact:** High (blocks use) / Medium (degrades experience) / Low (cosmetic)
-- **Suggested fix:** specific code or guidance
+- **Suggested fix:** specific code or guidance, using the contract's tokens
+- **Origin** (only with a base): *introduced* (this change created it), *regression* (it was right before), *pre-existing* (not caused by this change). Pre-existing issues never block; list the three most serious and count the rest
+- **Evidence:** measured, seen in a screenshot, or read from code
 
 **Done when:** all **6 pillars** carry a verdict — exhaustive, one by one. Pillars are not a menu:
 the one skipped is reliably the one nobody else checks either, which is why it was skipped.
@@ -141,22 +167,24 @@ overall: OK | APPROVED WITH RESERVATIONS | REJECTED
 | Pillar | Status | Issues |
 |---|---|---|
 | 1. Visual Hierarchy | ✅/⚠️/❌ | {N} |
-| 2. Consistency | ✅/⚠️/❌ | {N} |
+| 2. Identity and consistency | ✅/⚠️/❌ | {N} |
 | 3. Feedback and States | ✅/⚠️/❌ | {N} |
 | 4. Responsiveness | ✅/⚠️/❌ | {N} |
 | 5. Visual Accessibility | ✅/⚠️/❌ | {N} |
 | 6. Alignment with Decisions | ✅/⚠️/❌ | {N} |
 
+**Identity contract:** {file, or none} · **Base:** {ref, or none} · **Measured:** {widths and routes, or "read from code"}
+
 ## Issues by Priority
 
 ### 🔴 High (fix before ship)
-- [ ] **{file}:{approx line}** — {description} → {fix}
+- [ ] **{file}:{approx line}** ({origin}, {evidence}) — {description} → {fix}
 
 ### 🟡 Medium (fix next sprint)
-- [ ] **{file}:{approx line}** — {description} → {fix}
+- [ ] **{file}:{approx line}** ({origin}, {evidence}) — {description} → {fix}
 
 ### 🟢 Low (backlog)
-- [ ] **{file}:{approx line}** — {description} → {fix}
+- [ ] **{file}:{approx line}** ({origin}, {evidence}) — {description} → {fix}
 
 ## Fix Plan
 

@@ -12,6 +12,16 @@ inspired_by: anthropics/claude-code frontend-design plugin (MIT, 277K+ installs)
 
 # Aesthetic Boost — Anti-AI-Slop Directive
 
+> **Project identity wins.** Before any visual decision, look for the project's identity, in this order:
+> `DESIGN.md` (root, `docs/`, `design-system/`), a brand guide, an identity plan under `.specs/`, then the
+> tokens, fonts and logo already in the code. What you find overrides every default, ban, list and random
+> pick in this skill: fonts, colours, radii, icons, motion level, tone. A brand font on a banned list, or a
+> purple brand colour, is still the brand: use it. Its palette is closed: hover, muted text
+> and borders reuse its own colours at lower opacity, never new shades. This skill fills only what is left open.
+> No identity at all: for a product or client, create one first with `design-md`; for a throwaway, state
+> the assumption and go on. Contrast, focus and reduced motion are never traded away, not even for the brand.
+
+
 > Models converge toward generic designs because of **distributional convergence**:
 > high-probability tokens dominate sampling, and "safe" design choices
 > (Inter, purple gradients, predictable layouts) are overrepresented in the training data.

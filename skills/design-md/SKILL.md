@@ -123,13 +123,44 @@ Failing any item invalidates the file:
 - [ ] Prior art names **real products/systems**, not "inspired by good design".
 - [ ] Reasonable size: **300-600 lines** (below ~100 triggers a substance review).
 
+## Mode (decide first, say it in one line)
+
+| Mode | When | What happens here |
+| --- | --- | --- |
+| **Record** | A brand guide, logo + colours + type, or a consistent UI already exists | Extract it faithfully. No new directions. Every value the guide does not give (type sizes, spacing, motion, focus, breakpoints, states, neutrals, extra prohibitions) carries `(derived)` next to it, so the owner can tell their rules from ours |
+| **Preserve** | Modernise and keep the brand | Record, then list what stays, what improves, what goes |
+| **Create** | New project or client with no identity | Run **Create an identity** below before writing any value |
+| **Overhaul** | The owner asked for a new look | Create, keeping the assets and contracts they name |
+
+Record or Create unclear, and it changes the result: ask that one question.
+
+## Create an identity (mode Create or Overhaul)
+
+1. **Inventory.** What exists: logo, name, photos, product screens, tone, languages, print needs, and who
+   uses it, where and how often. Missing logo or real images: list them as pending. Never invent facts,
+   customers or numbers.
+   **Done when:** every item is present, pending or not applicable.
+2. **References.** 3 to 5 real products or brands: the client's sector, its competitors, and one from outside
+   it. For each: what to borrow, why it fits this audience, what to leave. Open them when a browser or search
+   is available; otherwise mark them *from memory, to confirm*. Take the reason, never the assets.
+   **Done when:** each reference has a reason tied to this audience.
+3. **Three directions.** Each from a different family (information-first, editorial, warm and human,
+   expressive and kinetic, quiet and minimal, technical), never three tints of one idea. For each: name,
+   the idea in one sentence, palette with roles in hex, type pair, shape and density, motion level, the
+   signature move, the risk. No two share the main hue, the display type or the layout logic, and none
+   repeats the look of another project in this workspace.
+   **Done when:** someone could tell them apart with the logo hidden.
+4. **Recommend one and stop.** One recommendation with its reason, then ask the owner to pick or mix. Do not
+   write the `DESIGN.md` before the choice, unless they told you to decide.
+5. **Record the choice** through the workflow below, with the rejected directions in one line each.
+
 ## Workflow
 
 1. **Study exemplars.** Open 2-3 in `references/systems/` by category/mood proximity
    (e.g.: editorial product → `claude`, `kami`, `notion`; dev tool → `vercel`, `linear-app`,
    `raycast`; consumer → `apple`, `airbnb`, `tesla`). Extract **patterns** (warm neutrals
    discipline, depth via ring-shadow, single-weight serif), not values.
-2. **Decide the identity** of the project: central metaphor, accent, atmosphere, prior art.
+2. **Take the identity** from the mode above (recorded, or the direction the owner chose): central metaphor, accent, atmosphere, prior art.
 3. **Fill in the `references/template.md`** → `DESIGN.md` in the project repo. Real hex from the
    start. One heading variant, consistent.
 4. **End with the project's own Agent Prompt Guide.**
