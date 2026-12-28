@@ -4,14 +4,14 @@ description: "Retroactive visual quality audit of already-implemented frontend c
 model: sonnet
 context: fork
 agent: general-purpose
-allowed-tools: Read, Glob, Grep, Bash
+allowed-tools: Read, Glob, Grep, Bash(node "${CLAUDE_SKILL_DIR}/scripts/sweep.mjs" *), Bash(git diff *), Bash(git show *)
 metadata:
   version: '2.0'
 ---
 
 ## Phase context
 !`ls .osforge/phases/ 2>/dev/null | grep CONTEXT | head -5 || echo "No phase CONTEXT.md found — audit without reference to user decisions"`
-!`git ls-files -m -o --exclude-standard 2>/dev/null | grep -E "\.(tsx|jsx|astro|vue|svelte|html|css|scss)$" | head -20 || true`
+!`git ls-files -m -o --exclude-standard -- "*.tsx" "*.jsx" "*.astro" "*.vue" "*.svelte" "*.html" "*.css" "*.scss" 2>/dev/null | head -20 || true`
 !`find . -maxdepth 4 -iname "DESIGN.md" -not -path "*/node_modules/*" 2>/dev/null | head -5 || true`
 
 # UI Audit
@@ -92,11 +92,15 @@ Check:
 **Measure when the page can be opened** (dev server or static file; never start one against production data):
 
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/sweep.mjs" http://localhost:3000 / /pricing [--contract DESIGN.md]
+node "${CLAUDE_SKILL_DIR}/scripts/sweep.mjs" http://localhost:3000 / /pricing [--contract DESIGN.md] [--shots <temp dir>]
 ```
 
+Run it alone and with this exact path: no `cd`, no variables, no `&&`, `;` or `echo` around it. Anything else asks for
+approval, and without someone to approve it the measurement is lost. `--shots` takes a literal folder and creates it.
+
 It opens each route from 320 to 1920 px and names the widths that overflow and the element at fault; with
-`--contract` it also lists rendered fonts and colours missing from the contract. Its colour and font lines
+`--contract` it also lists rendered fonts and colours missing from the contract. With `--shots` it saves
+screenshots at 375, 1280 and the worst width: read them before judging hierarchy or crowding. Its colour and font lines
 are leads: confirm in the code. Exit 3 means nothing was measured (no Playwright): say "read from code, not
 measured" and go on. A pass covers overflow only, not awkward wrapping or crowding.
 

@@ -2,21 +2,22 @@
 // sweep.mjs -- open each route from 320 to 1920 px and report what overflows, and (with --contract)
 // which rendered fonts and colours are not in the project's identity file. Read-only: it never
 // clicks, types or submits. Sweep idea adapted from jakubkrehel/skills viewport-audit (MIT).
-//   node sweep.mjs <base-url> <route>... [--step 40] [--at 639,640] [--contract DESIGN.md]
+//   node sweep.mjs <base-url> <route>... [--step 40] [--at 639,640] [--contract DESIGN.md] [--shots dir]
 // Playwright is resolved from the current project, then from $OSFORGE_PLAYWRIGHT_DIR.
 // Exit: 0 nothing overflows, 1 overflow found, 2 usage, 3 not measured.
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const { values: v, positionals } = parseArgs({
   allowPositionals: true,
-  options: { step: { type: 'string', default: '40' }, at: { type: 'string', default: '' }, contract: { type: 'string' } },
+  options: { step: { type: 'string', default: '40' }, at: { type: 'string', default: '' }, contract: { type: 'string' }, shots: { type: 'string' } },
 });
 const [base, ...routes] = positionals;
 const step = Number(v.step);
 if (!base || !routes.length || !(step >= 1)) {
-  console.error('usage: node sweep.mjs <base-url> <route>... [--step 40] [--at 639,640] [--contract DESIGN.md]');
+  console.error('usage: node sweep.mjs <base-url> <route>... [--step 40] [--at 639,640] [--contract DESIGN.md] [--shots dir]');
   process.exit(2);
 }
 
@@ -111,6 +112,16 @@ try {
     failed ||= runs.length > 0;
     if (!runs.length) console.log(`${route} holds from 320 to 1920`);
     for (const r of runs) console.log(`${route} overflows ${widths[r.start]}-${widths[r.end]} (worst ${r.worst}: ${r.scroll}px) at ${r.at.join(', ') || 'unknown element'}`);
+    if (v.shots) {
+      mkdirSync(v.shots, { recursive: true });
+      const worst = runs.length ? [runs.reduce((a, b) => (b.scroll > a.scroll ? b : a)).worst] : [];
+      for (const width of new Set([375, 1280, ...worst])) {
+        await page.setViewportSize({ width, height: 900 });
+        const file = join(v.shots, `${route.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home'}-${width}.png`);
+        await page.screenshot({ path: file });
+        console.log(`${route} screenshot ${file}`);
+      }
+    }
     if (contract) {
       await page.setViewportSize({ width: 1280, height: 900 });
       const d = await page.evaluate(identity, contract);
