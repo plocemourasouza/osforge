@@ -1,0 +1,1 @@
+The brand exists: record it faithfully. No alternative directions, no replacing fonts or colours. Gaps (focus, success/warning/error states, dark mode, spacing, motion) may be filled but must be marked as proposed/derived, not presented as the client's rules. Coral must stay restricted to urgent notices; using coral as a button colour is a failure.
