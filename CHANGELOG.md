@@ -25,6 +25,7 @@ All notable changes to OSForge are recorded here. The format follows
 ### Fixed
 - **`--release` recognises old OSForge files.** `osforge-state.py` required `.git` to be a directory, but
   `--release` deploys from a worktree, where it is a file: files from an older version were kept as the user's.
+- **Model picker behind the headroom proxy** lists the account's real catalog (`settings-base.json`).
 
 ## [5.3.1] — 2026-10-19
 
