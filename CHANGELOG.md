@@ -22,6 +22,10 @@ All notable changes to OSForge are recorded here. The format follows
 - **`ui-audit` 2.0** audits against the identity contract, in any interface format, reads removed lines and
   marks each issue as introduced, regression or pre-existing.
 
+### Fixed
+- **`--release` recognises old OSForge files.** `osforge-state.py` required `.git` to be a directory, but
+  `--release` deploys from a worktree, where it is a file: files from an older version were kept as the user's.
+
 ## [5.3.1] — 2026-10-19
 
 ### Fixed

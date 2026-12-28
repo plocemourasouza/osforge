@@ -145,7 +145,7 @@ def known_old_version(repo, origin, cur_hash, max_commits=300, subst=None):
     partir de template nunca casa com uma revisão — o conteúdo instalado é específico da
     máquina — e o SKILLS.md de uma instalação legada ficaria congelado para sempre, tratado
     como "arquivo seu". Aplicamos a mesma transformação ao blob antes de comparar."""
-    if not repo or not origin or not os.path.isdir(os.path.join(repo, ".git")):
+    if not repo or not origin or not os.path.exists(os.path.join(repo, ".git")):  # a file in a worktree (--release)
         return None
     key = (repo, origin, tuple(sorted((subst or {}).items())))
     if key not in _HIST_CACHE:
