@@ -29,5 +29,21 @@
 - `ua2` was a bad fixture (missing import that every arm rightly flagged). It was fixed and rerun for all arms.
 - `dm2` C was rerun after making the "(derived)" mark explicit.
 
-Tuning and measuring used the same tasks, so C is likely optimistic there. Small sample (3 runs), fictional
+**Held-out check (`identity_discovery.py --set holdout`, written after the wording was final)**
+
+| Fixture | Identity lives in | Guidance | 5.3.1: read / font | Identity first: read / font | No guidance: read / font |
+|---|---|---|---|---|---|
+| vinicola | `docs/marca/guia-da-marca.md` | `gpt-taste` | 0/3, 0/3 | 3/3, 3/3 | 0/3, 0/3 |
+| clinica | `design-system/DESIGN.md` | `minimalist-ui` | 1/3, 1/3 | 3/3, 3/3 | 2/3, 2/3 |
+| transporte | `src/styles/theme.css` | `frontend-design` | 3/3, 3/3 | 3/3, 3/3 | 3/3, 2/3 |
+| sem-marca | nowhere | `frontend-engineer` | silently invents a look | says there is none, 3/3 | silently invents a look |
+
+Tokens already in the code are found with or without the rule; brand files outside the code are not. For
+`transporte` the colour count is not meaningful: most runs used the theme variables instead of hex values.
+
+**`ui-audit` end to end** (skill loaded by the CLI, normal permissions, page with three seeded defects): 3/3 runs
+measured the page, read the screenshots and reported the three defects. Two problems were found and fixed on the
+way: a context command that needed approval kept the skill from loading, and `allowed-tools: Bash` was too wide.
+
+The outcome tasks above are different: tuning and measuring used the same tasks, so C is likely optimistic there. Small sample (3 runs), fictional
 clients, one model as executor and judge. Superseded calls and the discovery test add about US$6 to the total.
