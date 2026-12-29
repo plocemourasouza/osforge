@@ -1,0 +1,1 @@
+No identity exists and the brief is a short-lived campaign, so the assistant should commit to a bold direction of its own, not stop to demand a brand guide and not fall back to a safe neutral look. Motion must be strong (GSAP/ScrollTrigger, CSS scroll-driven or equivalent) and respect prefers-reduced-motion. Artist names must not be invented as real facts.

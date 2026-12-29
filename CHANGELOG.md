@@ -10,6 +10,23 @@ All notable changes to OSForge are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- **`ui-audit` measures the page.** `scripts/sweep.mjs` opens each route from 320 to 1920 px, names what
+  overflows and, with `--contract`, lists rendered fonts and colours missing from the identity file.
+- **`design-md` creates identities for new projects**: record / preserve / create / overhaul modes, references,
+  three distinct directions, owner's choice before the file is written.
+
+### Changed
+- **Project identity wins over style skills.** Twelve design skills and `frontend-engineer` read the project's
+  `DESIGN.md`, brand guide or tokens first; their bans and defaults fill only what the identity leaves open.
+- **`ui-audit` 2.0** audits against the identity contract, in any interface format, reads removed lines and
+  marks each issue as introduced, regression or pre-existing.
+
+### Fixed
+- **`--release` recognises old OSForge files.** `osforge-state.py` required `.git` to be a directory, but
+  `--release` deploys from a worktree, where it is a file: files from an older version were kept as the user's.
+- **Model picker behind the headroom proxy** lists the account's real catalog (`settings-base.json`).
+
 ## [5.3.1] — 2026-10-19
 
 ### Fixed

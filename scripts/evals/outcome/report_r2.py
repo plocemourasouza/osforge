@@ -7,12 +7,13 @@ appendix (exit, wall, tokens, cost). Only numbers computed from r2/results/ appe
 with no graded data prints a dash, never a guess. Python 3 stdlib only.
 """
 import datetime
+import importlib
 import os
 import re
 import statistics
 
 from report import _f, _mean, _sd, _sh  # noqa: F401  (shared helpers from round 1)
-import tasks_r2 as R
+R = importlib.import_module("tasks_" + os.environ.get("OUTCOME_ROUND", "r2"))
 
 SECONDARY = {  # target -> (count, label) shown in the summary table
     "clean-code": ("scope_creep_changes", "scope-creep changes / answer"),
@@ -22,6 +23,10 @@ SECONDARY = {  # target -> (count, label) shown in the summary table
     "agent-planner": ("seeded_found", "hidden deps found / answer"),
     "agent-code-reviewer": ("manufactured_findings", "manufactured findings / answer"),
 }
+SECONDARY.update(getattr(R, "SECONDARY", {}))
+ROUND_NO = os.environ.get("OUTCOME_ROUND", "r2")[1:]
+SUITE = getattr(R, "SUITE", "no-skill vs current vs reduced/previous; agents: without vs with the boilerplate block")
+VARIANTS = getattr(R, "VARIANTS", "variants pinned to `656aaf0` (clean-code C from `0fb36cd`)")
 
 
 def _labels(target):
@@ -54,20 +59,20 @@ def build_report_r2(TASKS, ARMS, runs, model, load, exec_path, judge_path, repo,
 
     L = []
     w = L.append
-    w("# Skill outcome eval, round 2 — %s — %s" % (model, datetime.date.today().isoformat()))
+    w("# Skill outcome eval, round %s — %s — %s" % (ROUND_NO, model, datetime.date.today().isoformat()))
     w("")
     w("| Field | Value |")
     w("|---|---|")
-    w("| Suite | `outcome` round 2 (`--round r2`): no-skill vs current vs reduced/previous; agents: without vs with the boilerplate block |")
+    w("| Suite | `outcome` round %s (`--round r%s`): %s |" % (ROUND_NO, ROUND_NO, SUITE))
     w("| Executor model | `%s` |" % model)
     w("| Judge model | `%s` via `scripts/lib/judge.py` (blind, isolated) |" % (judge_model or model))
-    w("| Repo | `%s` on `%s`; `skills/` + `agents/` %s; variants pinned to `656aaf0` (clean-code C from `0fb36cd`) |"
-      % (sha, branch, "clean" if not dirty else "DIRTY"))
+    w("| Repo | `%s` on `%s`; `skills/` + `agents/` %s; %s |"
+      % (sha, branch, "clean" if not dirty else "DIRTY", VARIANTS))
     w("| CLI | `%s` |" % cli)
     w("| Runs per cell | %d (%d targets, %d tasks × 3 arms × %d = %d executor + %d judge calls planned) |"
       % (runs, len(TASKS), sum(len(t) for t in TASKS.values()), runs, n_jobs, n_jobs))
-    w("| Command | `%s` (run: `driver.py --run --round r2 --model %s --runs %d --concurrency 4 --budget 40`) |"
-      % (cmdline, model, runs))
+    w("| Command | `%s` (run: `driver.py --run --round r%s --model %s --runs %d --concurrency 4`) |"
+      % (cmdline, ROUND_NO, model, runs))
     w("| Wall time | %s (concurrency 4; per target: executor phase, then judge phase) |"
       % ("; ".join(phases) if phases else "?"))
     w("| Early stop | %s |" % ("; ".join(stops) if stops else "none"))

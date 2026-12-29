@@ -101,7 +101,8 @@ def configure(round_name):
     if round_name == "r1":
         return
     sys.path.insert(0, HERE)
-    import tasks_r2 as R  # noqa: E402
+    R = __import__("tasks_" + round_name)
+    os.environ["OUTCOME_ROUND"] = round_name  # report_r2.py reads the same table
     BASE = os.path.join(HERE, round_name)
     RESULTS = os.path.join(BASE, "results")
     TASKS, SKILL_EXTRA_RUBRIC, VARIANT_ARMS = R.TASKS, R.EXTRA_RUBRIC, R.VARIANT_ARMS
@@ -544,7 +545,7 @@ def main(argv):
     p.add_argument("--runs", type=int, default=3)
     p.add_argument("--concurrency", type=int, default=4)
     p.add_argument("--seed", type=int, default=20261017)
-    p.add_argument("--round", default="r1", choices=("r1", "r2"))
+    p.add_argument("--round", default="r1", choices=("r1", "r2", "r3"))
     p.add_argument("--budget", type=float, help="r2+: stop when cached+new USD-equivalent exceeds this")
     p.add_argument("--judge-model", help="judge with a different model; verdicts go to results/judge-<id>/")
     p.add_argument("--only", help="comma-separated skills/targets to run in this process")

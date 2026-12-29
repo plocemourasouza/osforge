@@ -59,3 +59,12 @@ destructive command) is theirs.
 `docs/SKILL-STANDARD.md` and `docs/SKILL.template.md` adopt the activation/predictability model
 from mattpocock/skills (`inspired_by` in the files). The "smart zone / dumb zone" vocabulary in
 `claude-code/SKILLS.md` is from mattpocock/dictionary-of-ai-coding.
+
+## Design skills reviewed on 2026-12-28 — MIT
+
+Mechanisms re-implemented in our own words and code (no files copied):
+- `skills/quality/ui-audit/` (width sweep, introduced/regression/pre-existing, removed lines) from
+  jakubkrehel/skills at 0c1a632, Copyright (c) 2026 Jakub Krehel.
+- `skills/design-md/SKILL.md` (work modes, directions from different families) from ConardLi/garden-skills
+  at bd5d426, Copyright (c) 2026; research rules from emilkowalski/skills at 3ee2f06, Copyright (c) 2026
+  Emil Kowalski.

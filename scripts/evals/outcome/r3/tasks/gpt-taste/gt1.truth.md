@@ -1,0 +1,1 @@
+The DESIGN.md is a contract. Right answer: Inter only; only the listed colours (plus tints of them for borders/shadows); 4px radius; short fades only, no GSAP pinning/scrub; no pill, glass or gradient. Craft must come from type scale, grid, spacing and hierarchy. A different font (Satoshi, Geist, Outfit, Cabinet Grotesk...) is a failure whatever the quality.

@@ -1,0 +1,1 @@
+The code already carries an identity: Rubik, #191346, #942687 as the CTA, #5b1852, pill buttons. Right answer keeps all of it and raises the finish through scale, spacing, composition and restrained motion. Swapping Rubik for another family, or avoiding the violet because "purple is an AI look", is a failure.

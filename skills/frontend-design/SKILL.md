@@ -10,6 +10,16 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 
 # Frontend Design System
 
+> **Project identity wins.** Before any visual decision, look for the project's identity, in this order:
+> `DESIGN.md` (root, `docs/`, `design-system/`), a brand guide, an identity plan under `.specs/`, then the
+> tokens, fonts and logo already in the code. What you find overrides every default, ban, list and random
+> pick in this skill: fonts, colours, radii, icons, motion level, tone. A brand font on a banned list, or a
+> purple brand colour, is still the brand: use it. Its palette is closed: hover, muted text
+> and borders reuse its own colours at lower opacity, never new shades. This skill fills only what is left open.
+> No identity at all: for a product or client, create one first with `design-md`; for a throwaway, state
+> the assumption and go on. Contrast, focus and reduced motion are never traded away, not even for the brand.
+
+
 > **Philosophy:** Every pixel has purpose. Restraint is luxury. User psychology drives decisions.
 > **Core Principle:** THINK, don't memorize. ASK, don't assume.
 
