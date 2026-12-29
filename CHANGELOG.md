@@ -10,6 +10,8 @@ All notable changes to OSForge are recorded here. The format follows
 
 ## [Unreleased]
 
+## [5.4.0] — 2026-12-28
+
 ### Added
 - **`ui-audit` measures the page.** `scripts/sweep.mjs` opens each route from 320 to 1920 px, names what
   overflows and, with `--contract`, lists rendered fonts and colours missing from the identity file.
